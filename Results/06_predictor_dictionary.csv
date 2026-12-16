@@ -1,0 +1,19 @@
+Predictor,Variable,Description
+Age,r11agey_e,r11agey_e:w11 r age (years) at ivw endmon
+Gender,ragender,ragender: r gender
+Race,raracem,raracem: r race-masked
+Ethnicity,rahispan,rahispan: r hispanic
+Education,raedyrs,raedyrs: r years of education
+Marital_Status,r11mstat,r11mstat:w11 r marital status
+BMI,r11bmi,r11bmi:w11 self-reported body mass index=kg/m2
+Self_Rated_Health,r11shlt,r11shlt:w11 self-report of health
+Depressive_Symptoms,r11cesd,r11cesd:w11 cesd score
+ADL_Limitations,r11adl5a,r11adl5a:w11 any diff-sum of adls /0-5
+Current_Smoking,r11smoken,r11smoken:w11 r smokes now
+Smoking_History,r11smokev,r11smokev:w11 r smoke ever
+Employment_Status,r11lbrf,r11lbrf:w11 r labor force status
+Household_Income,h11itot,h11itot:w11 income: total hhold / r+sp only
+Light_Physical_Activity,r11ltactx,r11ltactx:w11 r freq light phys activ {finer scale}
+Moderate_Physical_Activity,r11mdactx,r11mdactx:w11 r freq moderate phys activ {finer scale}
+Vigorous_Physical_Activity,r11vgactx,r11vgactx:w11 r freq vigorous phys activ {finer scale}
+Insurance_Plan_Count,r11henum,r11henum:w11 number of health insurance plans

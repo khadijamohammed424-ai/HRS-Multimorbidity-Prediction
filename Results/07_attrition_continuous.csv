@@ -1,0 +1,7 @@
+,Included_Mean,Excluded_Mean,Included_SD,Excluded_SD,SMD,Absolute_SMD
+Age,63.447,66.794,10.211,12.898,-0.288,0.288
+BMI,27.862,26.462,5.421,5.432,0.258,0.258
+Education,13.019,12.839,3.196,3.047,0.057,0.057
+Depressive_Symptoms,1.093,1.22,1.696,1.735,-0.074,0.074
+ADL_Limitations,0.116,0.295,0.512,0.969,-0.231,0.231
+Household_Income,77820.207,75374.151,104714.765,160307.183,0.018,0.018

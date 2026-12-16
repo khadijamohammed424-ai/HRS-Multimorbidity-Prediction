@@ -1,0 +1,5 @@
+Model,Mean_ROC_AUC,SD_ROC_AUC,Mean_PR_AUC,Best_Parameters
+Dummy Classifier,0.5,0.0,0.3738283409763554,{}
+Logistic Regression,0.6165196395742866,0.02863125063929502,0.4750965790823008,"{'model__C': 0.1, 'model__class_weight': None}"
+Random Forest,0.6061661444641604,0.023422227685845516,0.4650734973939219,"{'model__class_weight': 'balanced', 'model__max_depth': 5, 'model__n_estimators': 200}"
+XGBoost,0.6128461361852142,0.015933183905445708,0.46767681449587417,"{'model__learning_rate': 0.05, 'model__max_depth': 2, 'model__n_estimators': 100, 'model__scale_pos_weight': 2}"
