@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Research data - local use only
+/Data/
+/data/
+*.dta
+*.xpt
+*.sav
+analytical_cohort.csv
+
+# Jupyter temporary files
+.ipynb_checkpoints/
