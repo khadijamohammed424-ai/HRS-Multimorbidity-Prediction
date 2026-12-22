@@ -1,0 +1,1905 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{placeins}%
+\usepackage{listings}%
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Multimorbidity Progression]{Predicting 
+Multimorbidity Progression and Identifying 
+Associated Baseline Factors Using Statistical 
+and Machine Learning Models: A Longitudinal Study}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+\author*[1]{\fnm{Khadija} \sur{Al Harthi}}\email{s156012@student.squ.edu.om}
+
+\affil*[1]{
+    \orgdiv{Department of Computer Science},
+    \orgname{College of Science, Sultan Qaboos University},
+    \orgaddress{
+        \city{Muscat},
+        \country{Oman}
+    }
+}
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. Authors are advised to check the author instructions for the journal they are submitting to for word limits and if structural elements like subheadings, citations, or equations are permitted.}
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+
+\abstract{
+\textbf{Background:} Multimorbidity increases healthcare burden and complicates disease management. However, predicting the transition from a single chronic condition to multimorbidity remains challenging. This study aimed to predict four-year multimorbidity progression and identify associated baseline factors using statistical and machine learning approaches.
+
+\par
+\textbf{Methods:} Data were obtained from the RAND Health and Retirement Study Longitudinal File 2022 (V1). The baseline cohort included 4,653 participants with one chronic condition in 2012, of whom 3,964 had known progression outcomes by 2016. Logistic Regression, Random Forest, and XGBoost were evaluated using 19 baseline predictors, stratified data splitting, five-fold cross-validation, and bootstrap confidence intervals. Multivariable logistic regression was used to identify associated factors.
+
+\par
+\textbf{Results:} Among participants with known outcomes, 37.39\% progressed to multimorbidity. Logistic Regression, Random Forest, and XGBoost achieved test ROC-AUC values of 0.6367, 0.6330, and 0.6368, respectively. Paired bootstrap comparisons revealed no statistically significant differences between Logistic Regression and the ensemble models. Exploratory threshold optimization increased Logistic Regression recall from 20.72\% to 75.23\%, at the expense of precision. Age, body mass index, self-rated health, smoking, and depressive symptoms were associated with progression.
+
+\par
+\textbf{Conclusions:} Logistic Regression demonstrated competitive predictive performance compared with more complex models. Threshold adjustment improved case detection, although overall discrimination remained modest. Additional predictors and external validation are needed before clinical application.
+}
+
+
+\keywords{Health and Retirement Study, 
+Risk stratification, Chronic disease accumulation, 
+Model calibration, Predictive performance}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\AddToHookNext{shipout/foreground}{%
+  \put(124,-629){\normalfont\footnotesize
+    Prepared for submission to: BMC Medical Informatics and Decision Making.}%
+}
+
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{Prepared for submission to:
+BMC Medical Informatics and Decision Making.}
+\endgroup
+
+\section{Introduction}\label{sec:introduction}
+
+Multimorbidity, commonly defined as the coexistence of two or more chronic conditions within an individual, represents a major challenge for healthcare systems worldwide. Managing multiple chronic conditions is often more complex than managing a single disease, as patients may require different treatments, continuous monitoring, and coordinated healthcare services. A systematic review and meta-analysis covering approximately 15.4 million individuals across 54 countries estimated the global prevalence of multimorbidity at 37.2\%, increasing to 51.0\% among adults older than 60 years \cite{chowdhury2023}. These findings highlight the importance of developing preventive strategies and improving the early identification of individuals at increased risk of disease accumulation.
+
+Multimorbidity is associated with demographic, socioeconomic, behavioral, physical, and psychological characteristics. Previous research has demonstrated that age and socioeconomic disadvantage are important factors associated with the burden of multiple chronic conditions \cite{barnett2012}. Furthermore, the accumulation of chronic diseases over time has implications for health expectancy and survival \cite{fabbri2025}. Understanding these characteristics may support the development of more targeted preventive strategies rather than focusing exclusively on individual diseases.
+
+Although the prevalence and patterns of multimorbidity have been widely investigated, identifying individuals who are likely to progress from a single chronic condition to multiple conditions remains challenging. Cross-sectional studies provide valuable information about disease coexistence but cannot directly establish the temporal sequence of disease development. Longitudinal studies offer an opportunity to examine changes in health status and evaluate whether characteristics measured at baseline can predict subsequent disease progression.
+
+Mounce et al. \cite{mounce2018} investigated incident multimorbidity using longitudinal data from the English Longitudinal Study of Ageing and identified several demographic, health-related, and lifestyle factors associated with disease accumulation. More recently, machine learning approaches have been applied to multimorbidity prediction. Polessa Paula et al. \cite{paula2022} compared multiple machine learning classifiers using data from the Brazilian Longitudinal Study of Adult Health. Wang \cite{wang2026} also investigated incident multimorbidity prediction using longitudinal data from the China Health and Retirement Longitudinal Study.
+
+Despite these developments, differences in study populations, disease definitions, prediction horizons, and evaluation methods make direct comparisons between existing studies difficult. In particular, further evidence is needed to determine whether complex machine learning models provide meaningful improvements over conventional statistical approaches when predicting progression among individuals who already have exactly one chronic condition.
+
+An additional challenge is that longitudinal studies frequently experience missing follow-up information due to mortality, withdrawal, or non-response. Excluding participants with unknown outcomes may introduce selection bias if their baseline characteristics differ systematically from those of participants retained in the analysis. Furthermore, evaluating predictive performance using only a single metric may provide an incomplete understanding of a model's practical strengths and limitations. Discrimination, calibration, classification errors, and uncertainty should therefore be considered when comparing predictive approaches.
+
+To address these challenges, this study used longitudinal data from the RAND Health and Retirement Study (HRS) to investigate progression from a single chronic condition in 2012 to multimorbidity within four years. The analysis combined supervised machine learning with multivariable statistical modelling to evaluate predictive performance and identify associated baseline factors. Logistic Regression, Random Forest, and XGBoost were compared against a simple baseline classifier using a consistent validation framework.
+
+The main objective of this study was to evaluate the ability of statistical and machine learning models to predict four-year multimorbidity progression and identify baseline characteristics associated with this transition.
+
+The following research questions guided the study:
+
+\begin{itemize}
+    \item \textbf{RQ1:} To what extent can Logistic Regression, Random Forest, and XGBoost predict progression from a single chronic condition to multimorbidity within four years?
+
+    \item \textbf{RQ2:} Which baseline demographic, socioeconomic, lifestyle, physical health, mental health, and clinical factors are associated with multimorbidity progression?
+\end{itemize}
+
+Based on the research objectives, two hypotheses were formulated:
+
+\begin{itemize}
+    \item \textbf{H1:} Random Forest and XGBoost achieve higher ROC-AUC values than Logistic Regression because of their ability to capture nonlinear relationships and interactions among predictors.
+
+    \item \textbf{H2:} Baseline demographic, socioeconomic, lifestyle, physical health, mental health, and clinical characteristics are associated with multimorbidity progression after adjustment for other predictors.
+\end{itemize}
+
+The main contributions of this study are as follows:
+
+\begin{itemize}
+    \item A longitudinal analytical framework for investigating four-year progression from a single chronic condition to multimorbidity using RAND HRS data.
+
+    \item A systematic comparison of conventional and ensemble prediction models using cross-validation, held-out test evaluation, bootstrap confidence intervals, and paired performance comparisons.
+
+    \item Identification of associated baseline factors through multivariable logistic regression and examination of predictive feature importance, classification thresholds, and prediction errors.
+
+    \item Assessment of potential selection bias and robustness through attrition analysis, exploratory survey-weighted analysis, and mortality-related sensitivity analyses.
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section~2 reviews related research. Section~3 describes the data and preprocessing procedures. Section~4 presents the methodology, while Section~5 describes the experimental setup. Section~6 reports the results, followed by their interpretation and limitations in Section~7. Finally, Section~8 concludes the study and outlines directions for future research.
+
+
+\section{Related Work}\label{sec:related_work}
+
+\subsection{Longitudinal Studies of Multimorbidity}
+
+Research on multimorbidity has increasingly shifted from estimating disease prevalence towards understanding how chronic conditions accumulate over time. Longitudinal studies provide an opportunity to investigate transitions between different disease states and identify characteristics associated with subsequent health outcomes.
+
+Cezard et al. \cite{cezard2021} reviewed longitudinal approaches used to investigate multimorbidity trajectories. Their review identified considerable variation in disease definitions, analytical methods, and the measurement of disease accumulation. These differences highlight the importance of establishing a clear outcome definition and prediction horizon when comparing findings across studies.
+
+Mounce et al. \cite{mounce2018} investigated incident multimorbidity among 4,564 participants from the English Longitudinal Study of Ageing (ELSA) over a ten-year follow-up period. Using discrete time-to-event models, the researchers identified age, socioeconomic disadvantage, obesity, and low physical activity as important factors associated with the development of multimorbidity. Their findings also demonstrated that the type of chronic condition present at baseline may influence subsequent disease accumulation.
+
+Fabbri et al. \cite{fabbri2025} examined the relationship between health expectancy, multimorbidity accumulation, and survival using data from the US Health and Retirement Study. Their primary analysis included 4,274 participants and employed mixed-effects models and survival analysis. Faster disease accumulation and shorter periods of life without chronic disease were associated with higher mortality.
+
+Although these studies provide important evidence regarding the progression of chronic diseases, their primary emphasis is on epidemiological associations, disease trajectories, and survival. Consequently, they do not directly address whether complex machine learning models provide better individual-level predictions than conventional statistical models over a fixed four-year prediction horizon.
+
+\subsection{Machine Learning for Multimorbidity Prediction}
+
+Machine learning approaches have been increasingly investigated because of their ability to capture nonlinear relationships and interactions between predictors. These approaches may provide additional predictive information when the relationships between baseline characteristics and disease progression are complex.
+
+Polessa Paula et al. \cite{paula2022} compared seven multilabel classification approaches using data from 15,105 participants in the Brazilian Longitudinal Study of Adult Health (ELSA-Brasil). Random Forest-based classifiers generally performed better than Support Vector Machine-based classifiers. The best-performing classifier chain based on Random Forest achieved a Hamming loss of 0.16. Age, body mass index, blood pressure, and sex were identified as relevant predictive characteristics. However, the multilabel prediction of individual disease combinations differs from binary prediction of progression to multimorbidity.
+
+Wang \cite{wang2026} developed machine learning models for incident multimorbidity using longitudinal data from 8,552 participants in the China Health and Retirement Longitudinal Study (CHARLS). Five classification algorithms were compared, including Logistic Regression, Random Forest, and XGBoost. XGBoost achieved the highest reported discrimination, with ROC-AUC values of 0.803 in internal testing and 0.779 in temporal validation. Baseline chronic disease status, age, self-rated health, and depressive symptoms were identified as important predictors.
+
+These studies demonstrate the potential of machine learning for multimorbidity prediction. Nevertheless, differences in population characteristics, baseline disease eligibility, available predictors, and outcome definitions limit the direct transferability of their findings to other cohorts.
+
+\subsection{Conventional Statistical Models versus Ensemble Methods}
+
+Although ensemble methods offer greater flexibility in modelling complex relationships, increased model complexity does not necessarily result in better predictive performance.
+
+Li et al. \cite{li2026} developed prediction models for five-year cardiometabolic multimorbidity using longitudinal data from 5,388 CHARLS participants. Logistic Regression and XGBoost were compared after feature selection. Logistic Regression achieved stronger validation performance, with an ROC-AUC of 0.732 and a 95\% confidence interval of 0.703--0.761.
+
+This finding demonstrates that conventional statistical models may remain competitive with more complex algorithms. However, cardiometabolic multimorbidity represents a specific combination of conditions, whereas the present study considers progression across eight chronic conditions. Therefore, further comparisons using consistent outcome definitions and validation procedures remain valuable.
+
+\subsection{Model Evaluation and Methodological Considerations}
+
+The evaluation of healthcare prediction models requires more than reporting classification accuracy or ROC-AUC. A model may demonstrate acceptable discrimination while producing poorly calibrated probabilities or failing to identify a substantial proportion of individuals who experience the outcome.
+
+The TRIPOD+AI reporting guidelines \cite{collins2024} emphasize transparent reporting of prediction models developed using both regression and machine learning methods. Important considerations include the description of study populations, predictor definitions, missing data handling, validation procedures, and model performance.
+
+Similarly, PROBAST+AI \cite{moons2025} provides guidance for evaluating methodological quality, risk of bias, and applicability in healthcare prediction studies.
+
+These methodological considerations are particularly relevant to longitudinal multimorbidity research, where incomplete follow-up, mortality, class imbalance, and differences between study populations can affect model development and evaluation.
+
+Recent methodological guidance also emphasizes
+the importance of evaluating discrimination,
+calibration, and generalizability through
+appropriate validation procedures
+\cite{collinsvalidation2024,rileyvalidation2024}.
+
+\subsection{Comparison of Existing Studies and Research Positioning}
+
+Table~\ref{tab:related_work} summarizes selected studies relevant to multimorbidity progression and prediction.
+
+
+
+\begin{table}[htbp]
+\caption{Summary of selected studies on multimorbidity progression and prediction}
+\label{tab:related_work}
+\centering
+\small
+\begin{tabular}{
+p{0.15\textwidth}
+p{0.15\textwidth}
+p{0.20\textwidth}
+p{0.16\textwidth}
+p{0.22\textwidth}
+}
+\toprule
+Study & Data & Method & Metric & Main finding \\
+\midrule
+
+Mounce et al. \cite{mounce2018} &
+ELSA, UK ($n=4,564$) &
+Discrete time-to-event models &
+Hazard ratios &
+Age, obesity and socioeconomic disadvantage were associated with progression. \\
+
+\addlinespace
+
+Polessa Paula et al. \cite{paula2022} &
+ELSA-Brasil ($n=15,105$) &
+Multilabel ML classifiers &
+Hamming loss, accuracy &
+RF-based classifier chain achieved Hamming loss of 0.16. \\
+
+\addlinespace
+
+Fabbri et al. \cite{fabbri2025} &
+HRS, USA ($n=4,274$) &
+Mixed-effects and survival models &
+Associations, survival &
+Faster disease accumulation was associated with higher mortality. \\
+
+\addlinespace
+
+Wang \cite{wang2026} &
+CHARLS, China ($n=8,552$) &
+LR, RF, XGBoost, SVM, KNN &
+ROC-AUC &
+XGBoost achieved 0.803 in testing and 0.779 in temporal validation. \\
+
+\addlinespace
+
+Li et al. \cite{li2026} &
+CHARLS, China ($n=5,388$) &
+LR and XGBoost &
+ROC-AUC &
+LR achieved validation ROC-AUC of 0.732. \\
+
+\addlinespace
+
+Present study &
+RAND HRS, USA ($n=3,964$) &
+LR, RF, XGBoost and Dummy Classifier &
+ROC-AUC, AP, F1, recall, Brier score &
+Four-year progression prediction with statistical comparisons and robustness analyses. \\
+
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize
+LR: Logistic Regression; RF: Random Forest;
+SVM: Support Vector Machine;
+KNN: K-Nearest Neighbors;
+AP: Average Precision.
+Sample sizes refer to the reported analytical cohorts.
+Performance metrics are not directly comparable across
+studies because of differences in outcomes, populations,
+and validation designs.
+\end{table}
+
+
+
+As summarized in Table~\ref{tab:related_work}, previous
+studies have applied a range of statistical and machine
+learning approaches to investigate multimorbidity.
+However, the reported performance values depend on
+the population, outcome definition, disease selection,
+prediction horizon, and available predictors.
+
+The present study complements existing research by
+focusing specifically on individuals with exactly one
+chronic condition at baseline and evaluating their
+progression to multimorbidity within four years using
+RAND HRS longitudinal data.
+
+Unlike approaches that focus exclusively on predictive
+performance or epidemiological associations, this study
+combines supervised classification with multivariable
+association analysis. It also evaluates uncertainty
+through bootstrap confidence intervals and paired
+model comparisons.
+
+Additional analyses examine predictive feature
+importance, classification thresholds, prediction errors,
+potential attrition bias, and the sensitivity of findings
+to survey weighting and mortality-related outcome
+definitions.
+
+This integrated approach provides a broader assessment
+of model performance and its limitations, while
+maintaining a clear distinction between predictive
+importance and statistical associations.
+
+
+
+\section{Data}\label{sec:data}
+
+\subsection{Data Source and Study Design}
+
+This study used the RAND Health and Retirement Study
+(HRS) Longitudinal File 2022 (V1), released in May 2025
+\cite{hrs2025,randhrs2025}. The HRS is a longitudinal
+survey conducted by the University of Michigan to
+investigate health, economic circumstances, retirement,
+and ageing in the United States.
+
+The RAND HRS dataset provides harmonized information
+across multiple survey waves, including demographic
+characteristics, chronic conditions, socioeconomic
+status, lifestyle factors, and physical and mental health.
+
+The dataset was obtained in Stata format
+(\texttt{randhrs1992\_2022v1.dta}) through the HRS data
+portal. It is available for research under the HRS
+public-use data conditions, subject to registration
+and restrictions on redistribution.
+
+A retrospective longitudinal cohort design was adopted.
+The year 2012 was selected as the baseline, while the
+2014 and 2016 waves were used to determine four-year
+multimorbidity progression. The 2018 and 2020 waves
+were used exclusively for descriptive analysis and
+were not included as predictors.
+
+\subsection{Study Population and Cohort Selection}
+
+The original dataset contained 45,234 participant
+records. Eight self-reported, physician-diagnosed
+chronic conditions were considered: hypertension,
+diabetes, cancer, lung disease, heart disease, stroke,
+psychiatric problems, and arthritis.
+
+Disease indicators were validated against their
+binary coding, with valid values of zero indicating
+absence and one indicating presence of the condition.
+Disease counts were calculated only when valid
+information was available for all eight conditions.
+
+Participants were eligible for the baseline cohort
+if they had exactly one of the eight chronic conditions
+in 2012 and a recorded age.
+
+Following these criteria, 4,653 participants were
+included in the baseline cohort. Their mean age was
+63.94 years (SD = 10.72), with ages ranging from
+24 to 101 years.
+
+Among these participants, 3,964 (85.19\%) had known
+four-year outcomes, while 689 (14.81\%) had insufficient
+outcome information. Participants with unknown outcomes
+were excluded from the primary prediction analysis
+but retained for attrition and sensitivity analyses.
+
+\subsection{Outcome Definition}
+
+Multimorbidity was defined as the presence of at least
+two of the eight selected chronic conditions.
+
+The primary outcome represented observed progression
+from a single chronic condition in 2012 to
+multimorbidity within four years. The target variable
+was defined as follows:
+
+\begin{itemize}
+    \item \textbf{Target = 1:} Multimorbidity was
+    observed in either the 2014 or 2016 follow-up wave.
+
+    \item \textbf{Target = 0:} No progression was
+    observed, and complete disease-status information
+    was available in 2016.
+
+    \item \textbf{Unknown:} Available follow-up
+    information was insufficient to determine
+    progression status.
+\end{itemize}
+
+A total of 1,482 participants (37.39\%) progressed to
+multimorbidity, while 2,482 (62.61\%) did not demonstrate
+observed progression among the 3,964 participants with
+known outcomes.
+
+Although 1,372 participants had multimorbidity in 2016,
+an additional 110 participants had already developed
+multimorbidity in 2014 but lacked complete disease
+information in 2016. These participants were retained
+as progression cases. Among the participants classified as non-progressors,
+45 had incomplete disease-status information in 2014
+but complete information in 2016. Consequently,
+progression occurring during the missing follow-up
+wave may not have been observed.
+
+The outcome distribution indicated moderate class
+imbalance, motivating the use of stratified sampling
+and evaluation metrics beyond classification accuracy.
+
+\subsection{Baseline Predictor Variables}
+
+Nineteen predictors were selected based on their
+availability at baseline and relevance to the research
+objectives. These predictors covered six categories:
+
+\begin{itemize}
+    \item \textbf{Demographic:} age, gender, race,
+    ethnicity, education, and marital status.
+
+    \item \textbf{Physical health:} body mass index
+    (BMI), self-rated health, and limitations in
+    activities of daily living (ADL).
+
+    \item \textbf{Mental health:} depressive symptoms
+    measured using the CES-D score.
+
+    \item \textbf{Lifestyle:} current smoking,
+    smoking history, and light, moderate, and vigorous
+    physical activity.
+
+    \item \textbf{Socioeconomic:} employment status,
+    household income, and number of health insurance
+    plans.
+
+    \item \textbf{Clinical:} baseline chronic
+    disease type.
+\end{itemize}
+
+Auxiliary variables, including mortality information,
+interview status, survey weights, and survey design
+variables, were retained for additional statistical
+analyses but excluded from the prediction models.
+
+Only baseline predictors were used for classification
+to prevent information from future observations
+entering the prediction process.
+
+\subsection{Data Cleaning and Quality Assessment}
+
+Selected variables were extracted and integrated using
+the unique participant identifier (HHIDPN). A one-to-one
+merge was performed, and no duplicate identifiers were
+identified in the resulting analytical dataset.
+
+The final dataset contained 4,653 records and 34
+columns, including predictors, outcomes, disease
+counts, participant identifiers, and auxiliary
+variables.
+
+Missing predictor values were assessed before model
+development. The highest missingness was observed
+for depressive symptoms (3.50\%), followed by BMI
+(1.96\%) and the number of health insurance plans
+(1.07\%). All remaining predictors had missingness
+below 1\%.
+
+Unknown outcomes were not imputed. Missing predictor
+values were handled separately within the machine
+learning preprocessing pipelines, while the primary
+statistical association analysis used complete cases.
+
+Potential extreme values were examined using summary
+statistics, percentiles, and exploratory thresholds.
+Twelve participants had BMI values below 15, and
+eleven had values above 50. Ten participants reported
+household income above one million US dollars.
+
+These observations were flagged for assessment but
+were not automatically removed or capped because
+extreme values alone were insufficient evidence of
+measurement or coding errors.
+
+\subsection{Exploratory Data Analysis}
+
+The baseline distribution of chronic conditions is
+presented in Figure~\ref{fig:baseline_diseases}.
+
+Hypertension was the most common baseline condition,
+affecting 1,848 participants (39.72\%), followed by
+arthritis, affecting 1,597 participants (34.32\%).
+
+The remaining conditions included diabetes (6.60\%),
+psychiatric problems (6.43\%), cancer (5.18\%),
+heart disease (5.03\%), lung disease (1.72\%),
+and stroke (1.01\%).
+
+The number of participants with complete disease
+information declined from 4,653 in 2012 to 4,253
+in 2014, 3,854 in 2016, 3,243 in 2018, and 3,121
+in 2020.
+
+This reduction in follow-up completeness motivated
+the attrition and mortality-related sensitivity
+analyses. The descriptive disease counts represent
+observed health status at each survey wave rather
+than cumulative incidence.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {01_baseline_disease_distribution.png}
+    \caption{Distribution of the eight chronic
+    conditions among the 4,653 participants with
+    exactly one chronic condition at baseline
+    in 2012.}
+    \label{fig:baseline_diseases}
+\end{figure}
+
+
+\section{Methodology}\label{sec:methodology}
+
+\subsection{Analytical Framework}
+
+The methodology consisted of two complementary
+analytical approaches. The first focused on predicting
+four-year multimorbidity progression using supervised
+machine learning, while the second investigated
+baseline characteristics associated with progression
+using multivariable logistic regression.
+
+Both approaches used the same baseline cohort and
+outcome definition. However, they differed in their
+objectives and treatment of missing predictor values.
+The prediction analysis focused on individual-level
+predictive performance, whereas the association
+analysis focused on adjusted statistical relationships.
+
+The overall analytical workflow is presented in
+Figure~\ref{fig:methodology_pipeline}.
+
+\subsection{Data Splitting and Validation Design}
+
+The analytical dataset for prediction consisted of
+3,964 participants with known progression outcomes.
+The dataset was divided into training, validation,
+and testing subsets using a stratified random split
+of approximately 70\%, 15\%, and 15\%, respectively.
+
+The training set contained 2,774 participants,
+while the validation and test sets each contained
+595 participants. Stratification preserved the
+relative distribution of progression and
+non-progression cases across the subsets.
+
+Five-fold stratified cross-validation was performed
+exclusively on the training set for hyperparameter
+selection. The validation set was subsequently used
+to select the preferred model based on ROC-AUC.
+The test set was reserved for performance evaluation.
+
+The selected hyperparameters were refitted using
+the full training set. The validation and test
+sets were not included in model fitting.
+
+\subsection{Preprocessing and Leakage Prevention}
+
+The prediction analysis included seven numerical
+predictors and twelve categorical predictors.
+
+Missing numerical values were imputed using the
+median, followed by standardization. Missing
+categorical values were imputed using the most
+frequent category, followed by one-hot encoding.
+
+Standardization was performed according to:
+
+\begin{equation}
+z = \frac{x-\mu}{\sigma}
+\end{equation}
+
+where $\mu$ and $\sigma$ represent the mean and
+standard deviation estimated from the relevant
+training data.
+
+Preprocessing was implemented using the Pipeline
+and ColumnTransformer components of scikit-learn
+\cite{pedregosa2011}. These components ensured that
+imputation, encoding, and standardization were fitted
+within each cross-validation training fold.
+
+All predictors originated from the 2012 baseline
+wave. Participant identifiers, follow-up disease
+counts, mortality information, and survey design
+variables were excluded from the prediction models.
+
+No additional dimensionality reduction or automated
+feature elimination was performed. The nineteen
+baseline predictors were retained to preserve
+interpretability and consistency across models.
+
+\subsection{Classification Models}
+
+Four classification approaches were evaluated.
+
+\subsubsection{Dummy Classifier}
+
+A Dummy Classifier using the prior strategy was
+included as a simple benchmark. It predicted
+the majority class and assigned probabilities
+according to the class distribution in the
+training data.
+
+This benchmark provided a reference for determining
+whether the trained models offered predictive
+information beyond the observed class prevalence.
+
+\subsubsection{Logistic Regression}
+
+Logistic Regression was selected as a conventional
+and interpretable classification approach.
+
+The probability of progression was estimated as:
+
+\begin{equation}
+P(Y=1 \mid X) =
+\frac{1}{1+\exp[-(\beta_0+\sum_{j=1}^{p}\beta_j x_j)]}
+\end{equation}
+
+where $Y$ represents the binary progression outcome,
+$x_j$ represents a predictor, and $\beta_j$
+represents its estimated coefficient.
+
+Regularization strength and class weighting
+were considered during hyperparameter tuning.
+
+\subsubsection{Random Forest}
+
+Random Forest is an ensemble approach that combines
+multiple decision trees \cite{breiman2001}.
+It was included to investigate whether nonlinear
+relationships and interactions between baseline
+predictors improved predictive performance.
+
+The number of trees, maximum tree depth, and class
+weighting were tuned to control model complexity
+and address potential class imbalance.
+
+\subsubsection{XGBoost}
+
+XGBoost is a gradient-boosted tree algorithm
+that builds an ensemble through sequential
+optimization \cite{chen2016}.
+
+It was selected to evaluate whether a regularized
+boosting approach could improve discrimination
+relative to Logistic Regression and Random Forest.
+
+The number of trees, maximum depth, and positive
+class weighting were considered during tuning,
+while the learning rate was fixed at 0.05.
+
+\subsection{Hyperparameter Optimization}
+
+An exhaustive grid search was conducted using
+GridSearchCV with five-fold stratified
+cross-validation.
+
+ROC-AUC was used as the primary optimization
+criterion, while average precision was recorded
+as a complementary performance measure.
+
+The following hyperparameter search spaces
+were evaluated:
+
+\begin{itemize}
+    \item \textbf{Logistic Regression:}
+    regularization parameter $C \in \{0.1,1,10\}$;
+    class weighting: none or balanced.
+
+    \item \textbf{Random Forest:}
+    number of trees $\in \{100,200\}$;
+    maximum depth $\in \{5,10\}$;
+    class weighting: none or balanced.
+
+    \item \textbf{XGBoost:}
+    number of trees $\in \{100,200\}$;
+    maximum depth $\in \{2,4\}$;
+    learning rate = 0.05;
+    positive class weight $\in \{1,2\}$.
+\end{itemize}
+
+The Dummy Classifier did not require hyperparameter
+optimization.
+
+Model performance during cross-validation was
+summarized using the mean, standard deviation,
+and variance of ROC-AUC across the five folds.
+
+\subsection{Predictive Performance Evaluation}
+
+Predictive performance was evaluated using ROC-AUC,
+average precision (AP), accuracy, precision, recall,
+F1-score, and the Brier score.
+
+ROC-AUC was the primary measure of discrimination.
+Average precision provided complementary information
+about performance across precision--recall operating
+points, particularly in the presence of class
+imbalance.
+
+The Brier score measured the mean squared difference
+between predicted probabilities and observed outcomes:
+
+\begin{equation}
+BS = \frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2
+\end{equation}
+
+Lower Brier scores indicate better overall
+probabilistic accuracy.
+
+Calibration of the selected model was examined
+using a calibration curve with five quantile-based
+bins.
+
+\subsection{Bootstrap Confidence Intervals and
+Paired Model Comparisons}
+
+Uncertainty in test ROC-AUC was assessed using
+2,000 stratified bootstrap iterations.
+
+Positive and negative test observations were
+resampled separately with replacement to preserve
+the original class distribution. The same bootstrap
+samples were applied to all models.
+
+The 95\% confidence intervals were estimated using
+the 2.5th and 97.5th percentiles of the bootstrap
+ROC-AUC distributions.
+
+Paired bootstrap comparisons were performed to
+estimate differences in ROC-AUC between Logistic
+Regression and each ensemble model.
+
+A difference was considered statistically
+detectable at the nominal 5\% level when its
+95\% confidence interval excluded zero.
+
+These intervals quantify test-sample uncertainty
+conditional on the fitted models. They do not
+account for uncertainty arising from model
+retraining or selection. No adjustment for
+multiple model comparisons was applied.
+
+\subsection{Feature Importance}
+
+Predictive feature importance was investigated
+using permutation importance on the validation
+set for the selected model.
+
+Each baseline predictor was randomly permuted
+twenty times, and its importance was quantified
+as the mean decrease in ROC-AUC.
+
+Permutation importance was selected to evaluate
+the contribution of original baseline predictors
+within the complete preprocessing and prediction
+pipeline.
+
+These importance estimates describe predictive
+contributions rather than causal effects and may
+be influenced by correlations between predictors.
+
+\subsection{Threshold Optimization and Error Analysis}
+
+An exploratory threshold analysis was conducted
+after the primary model evaluation.
+
+The classification threshold of the selected
+Logistic Regression model was optimized using
+validation-set predictions by maximizing the
+F1-score.
+
+\begin{equation}
+F_1 =
+2 \times
+\frac{\mathrm{Precision}\times\mathrm{Recall}}
+{\mathrm{Precision}+\mathrm{Recall}}
+\end{equation}
+
+The resulting threshold was then applied to
+the test set without further threshold tuning.
+
+Performance at the optimized threshold was compared
+with performance at the conventional threshold
+of 0.5 using accuracy, precision, recall,
+F1-score, specificity, and confusion matrices.
+
+False negative cases were examined descriptively
+by comparing age, BMI, depressive symptoms,
+and ADL limitations between detected and
+missed progression cases.
+
+Because this additional analysis was motivated
+by previously observed test performance, its
+findings were interpreted as exploratory rather
+than independently confirmed.
+
+\subsection{Statistical Association Analysis}
+
+A separate multivariable logistic regression
+model was fitted to identify baseline factors
+associated with multimorbidity progression.
+
+Complete-case analysis was performed using
+3,698 participants with available outcomes
+and complete predictor information.
+
+Household income was rescaled into units of
+10,000 US dollars to improve interpretation.
+Hypertension was selected as the reference
+category for baseline chronic disease.
+
+Adjusted odds ratios were calculated as:
+
+\begin{equation}
+OR_j = \exp(\beta_j)
+\end{equation}
+
+Adjusted odds ratios, 95\% confidence intervals,
+and nominal p-values were reported. Statistical
+significance was assessed at $p<0.05$ without
+adjustment for multiple comparisons.
+
+The association model was distinct from the
+regularized Logistic Regression classifier
+used for prediction. Its findings were
+interpreted as adjusted associations rather
+than causal relationships.
+
+\subsection{Attrition and Sensitivity Analyses}
+
+Potential selection bias was investigated by
+comparing the baseline characteristics of
+participants with known and unknown outcomes.
+
+Standardized mean differences (SMDs) were used
+to quantify differences in numerical and
+categorical characteristics.
+
+An exploratory weighted logistic regression
+was fitted using available positive baseline
+survey weights. Weighted and unweighted models
+were also compared using the same analytical
+sample of 3,426 participants.
+
+The weighted analysis did not incorporate the
+full complex survey design, including
+stratification and clustering.
+
+A mortality-related sensitivity analysis was
+conducted using a composite outcome defined
+as observed multimorbidity progression or
+recorded death between 2012 and 2016.
+
+An additional sensitivity analysis excluded
+participants with deaths recorded in the
+baseline year to examine the influence of
+uncertainty in mortality timing.
+
+These analyses evaluated the robustness of
+the observed associations. The composite
+outcome analysis was not a formal
+competing-risks survival model.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {methodology_pipeline.png}
+    \caption{Overall analytical framework for
+    predicting multimorbidity progression,
+    identifying associated baseline factors,
+    and evaluating the robustness of findings.}
+    \label{fig:methodology_pipeline}
+\end{figure}
+
+
+\section{Experimental Setup}\label{sec:experimental_setup}
+
+\subsection{Computational Environment}
+
+All analyses were implemented in Python using
+Jupyter Notebook on a Windows 11 operating
+system with an Intel processor.
+
+Python version 3.14.6 was used together with
+the following software libraries:
+
+\begin{itemize}
+    \item pandas 3.0.3
+    \item NumPy 2.4.6
+    \item scikit-learn 1.9.0
+    \item XGBoost 3.4.1
+    \item statsmodels 0.14.6
+    \item SciPy 1.18.0
+    \item Matplotlib 3.11.0
+\end{itemize}
+
+A random seed of 42 was used for data splitting,
+cross-validation, stochastic model training,
+permutation importance, and bootstrap resampling
+to support reproducibility.
+
+\subsection{Evaluation Criteria}
+
+ROC-AUC was selected as the primary evaluation
+metric because it measures the ability of a
+classifier to distinguish progression from
+non-progression cases across different
+classification thresholds.
+
+Average precision was included to provide
+additional insight into the detection of
+positive cases in the presence of class
+imbalance.
+
+Accuracy, precision, recall, and F1-score
+were used to evaluate classification
+performance at specific thresholds.
+
+Recall was particularly relevant because
+false negative predictions represent
+participants whose progression was not
+identified by the model.
+
+The Brier score and a calibration curve
+were used to assess probabilistic performance
+and the agreement between predicted and
+observed outcomes.
+
+Statistical uncertainty was evaluated
+using bootstrap confidence intervals and
+paired comparisons of ROC-AUC.
+
+\subsection{Reproducibility}
+
+The implementation was organized into three
+Jupyter Notebooks covering data preparation,
+statistical analysis, and machine learning.
+
+The analytical outputs included tables,
+performance summaries, diagnostic figures,
+and software environment information.
+
+Fixed random seeds, documented preprocessing
+procedures, and recorded package versions
+were used to support reproducibility.
+
+The source code, software requirements,
+and instructions for reproducing the
+analyses are intended to be provided through
+the project GitHub repository.
+
+The original participant-level data are
+not redistributed through the repository
+because access is subject to the HRS
+data usage conditions.
+
+
+
+\section{Results}\label{sec:results}
+
+\subsection{Study Cohort and Outcome Distribution}
+
+The baseline cohort consisted of 4,653 participants
+with exactly one chronic condition in 2012.
+Among them, 3,964 participants (85.19\%) had known
+four-year progression outcomes.
+
+Multimorbidity progression was observed in 1,482
+participants (37.39\%), while 2,482 participants
+(62.61\%) had no observed progression.
+
+The remaining 689 participants (14.81\%) had unknown
+outcomes and were excluded from the primary
+classification analysis.
+
+\subsection{Cross-Validation and Model Selection}
+
+Table~\ref{tab:model_performance} presents the
+cross-validation, validation, and test performance
+of the four classification models.
+
+Logistic Regression achieved the highest mean
+cross-validation ROC-AUC of 0.6165, followed by
+XGBoost (0.6128) and Random Forest (0.6062).
+
+The corresponding standard deviations were
+0.0286, 0.0159, and 0.0234, respectively.
+XGBoost had the lowest cross-validation variability
+among the three trained classifiers.
+
+The approximate cross-validation ROC-AUC variances
+were 0.000818 for Logistic Regression, 0.000548
+for Random Forest, and 0.000253 for XGBoost,
+calculated as the squared standard deviations.
+
+Logistic Regression also achieved the highest
+validation ROC-AUC of 0.6441, compared with
+0.6428 for XGBoost and 0.6417 for Random Forest.
+Therefore, Logistic Regression was selected
+for further evaluation.
+
+\begin{table}[htbp]
+\caption{Cross-validation, validation, and test
+discrimination of the classification models.}
+\label{tab:model_performance}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Model & CV AUC & Validation & Test & 95\% CI \\
+ & Mean $\pm$ SD & AUC & AUC & \\
+\midrule
+Dummy & $0.5000\pm0.0000$ & 0.5000 & 0.5000
+& [0.5000, 0.5000] \\
+
+LR & $0.6165\pm0.0286$ & 0.6441 & 0.6367
+& [0.5906, 0.6815] \\
+
+RF & $0.6062\pm0.0234$ & 0.6417 & 0.6330
+& [0.5866, 0.6787] \\
+
+XGBoost & $0.6128\pm0.0159$ & 0.6428 & 0.6368
+& [0.5923, 0.6824] \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize
+LR: Logistic Regression; RF: Random Forest;
+CV: cross-validation; CI: confidence interval.
+Confidence intervals were estimated using 2,000
+stratified bootstrap iterations on the test set.
+\end{table}
+
+\subsection{Test Performance and Calibration}
+
+The independent test set contained 595 participants,
+including 222 progression cases and 373
+non-progression cases.
+
+XGBoost achieved a test ROC-AUC of 0.6368,
+while Logistic Regression and Random Forest
+achieved 0.6367 and 0.6330, respectively.
+
+The ROC curves are presented in
+Figure~\ref{fig:roc_curve}.
+
+Table~\ref{tab:test_metrics} presents the
+additional classification and probabilistic
+performance measures.
+
+Logistic Regression achieved the highest average
+precision (0.5190), accuracy (0.6471), and
+precision (0.5750) among the evaluated models.
+
+XGBoost achieved the highest recall (0.7072)
+and F1-score (0.5423), followed by Random Forest,
+with recall and F1-score values of 0.5315
+and 0.5021, respectively.
+
+Logistic Regression achieved the lowest Brier
+score of 0.2193, compared with 0.2339 for the
+Dummy Classifier, 0.2383 for Random Forest,
+and 0.2467 for XGBoost.
+
+\begin{table}[htbp]
+\caption{Additional performance measures on the
+test set at the models' default decision rules.}
+\label{tab:test_metrics}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Metric & Dummy & LR & RF & XGBoost \\
+\midrule
+Average precision & 0.3731 & 0.5190 & 0.4939 & 0.4991 \\
+Accuracy & 0.6269 & 0.6471 & 0.6067 & 0.5546 \\
+Precision & 0.0000 & 0.5750 & 0.4758 & 0.4398 \\
+Recall & 0.0000 & 0.2072 & 0.5315 & 0.7072 \\
+F1-score & 0.0000 & 0.3046 & 0.5021 & 0.5423 \\
+Brier score & 0.2339 & 0.2193 & 0.2383 & 0.2467 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize
+Higher values indicate better performance except
+for the Brier score, for which lower values
+indicate better probabilistic accuracy.
+\end{table}
+
+
+The calibration curve for the selected Logistic
+Regression model is presented in
+Figure~\ref{fig:calibration}.
+The curve shows reasonable agreement in some
+probability bins, with noticeable deviations
+in others.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.80\textwidth]
+    {03_calibration_curve.png}
+    \caption{Calibration curve for Logistic
+    Regression on the held-out test set using
+    five quantile-based bins.}
+    \label{fig:calibration}
+\end{figure}
+
+
+\subsection{Statistical Comparison of Predictive Models}
+
+The bootstrap 95\% confidence intervals for
+test ROC-AUC are reported in
+Table~\ref{tab:model_performance}.
+
+The confidence intervals for all three trained
+classifiers excluded the chance-level value of 0.5.
+
+Paired bootstrap analysis produced an ROC-AUC
+difference of $-0.0036$ between Random Forest
+and Logistic Regression, with a 95\% confidence
+interval of $[-0.0318, 0.0244]$.
+
+The difference between XGBoost and Logistic
+Regression was 0.0001, with a 95\% confidence
+interval of $[-0.0284, 0.0289]$.
+
+Both confidence intervals included zero.
+Neither comparison demonstrated a statistically
+detectable difference at the nominal 5\% level.
+
+None of the models achieved the proposed
+ROC-AUC target of 0.75.
+
+\subsection{Predictive Feature Importance}
+
+Figure~\ref{fig:feature_importance} presents
+the ten highest-ranked baseline predictors
+according to permutation importance.
+
+Age had the highest mean importance value,
+corresponding to a decrease in ROC-AUC of
+0.0797 when permuted.
+
+BMI ranked second (0.0302), followed by
+self-rated health (0.0145), baseline chronic
+disease type (0.0132), and current smoking
+(0.0117).
+
+Vigorous physical activity and depressive
+symptoms achieved importance values of
+0.0098 and 0.0083, respectively.
+
+\subsection{Threshold Optimization and Classification Errors}
+
+The classification threshold selected by
+maximizing F1-score on the validation set
+was 0.3197. The corresponding validation
+F1-score was 0.5835.
+
+Table~\ref{tab:threshold_results} compares the
+test performance of Logistic Regression at
+the default and optimized thresholds.
+
+At the optimized threshold, recall increased
+from 0.2072 to 0.7523, while F1-score increased
+from 0.3046 to 0.5557.
+
+Precision decreased from 0.5750 to 0.4406,
+and accuracy decreased from 0.6471 to 0.5513.
+
+ROC-AUC remained unchanged at 0.6367 because
+the underlying predicted probabilities
+were not modified.
+
+\begin{table}[htbp]
+\caption{Test performance of Logistic Regression
+before and after exploratory threshold optimization.}
+\label{tab:threshold_results}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Metric & Default & Optimized \\
+\midrule
+Threshold & 0.5000 & 0.3197 \\
+Accuracy & 0.6471 & 0.5513 \\
+Precision & 0.5750 & 0.4406 \\
+Recall & 0.2072 & 0.7523 \\
+F1-score & 0.3046 & 0.5557 \\
+ROC-AUC & 0.6367 & 0.6367 \\
+Specificity & 0.9088 & 0.4316 \\
+True positives & 46 & 167 \\
+True negatives & 339 & 161 \\
+False positives & 34 & 212 \\
+False negatives & 176 & 55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The optimized threshold identified 121 additional
+progression cases, accompanied by 178 additional
+false positive predictions.
+
+Among actual progression cases, participants
+classified as false negatives at the optimized
+threshold had a mean age of 58.93 years,
+compared with 66.78 years among true positives.
+
+Their mean BMI was 26.41 compared with 28.98.
+The corresponding mean depressive symptom scores
+were 0.28 and 1.65, while mean ADL limitation
+scores were 0.02 and 0.20.
+
+These descriptive comparisons used available
+observations for each variable.
+
+\subsection{Factors Associated with Multimorbidity Progression}
+
+The primary multivariable logistic regression
+analysis included 3,698 complete cases.
+The model converged successfully and achieved
+a McFadden pseudo-$R^2$ of 0.0511.
+
+Table~\ref{tab:associated_factors} presents
+baseline factors associated with progression
+at the nominal significance level of 0.05.
+
+Higher age, BMI, depressive symptom scores,
+and current smoking were associated with
+higher adjusted odds of progression.
+
+Compared with excellent self-rated health,
+progressively poorer health categories were
+associated with higher adjusted odds.
+
+Baseline psychiatric problems were associated
+with higher odds of progression relative to
+hypertension, whereas arthritis was associated
+with lower odds.
+
+\begin{table}[htbp]
+\caption{Baseline factors associated with
+multimorbidity progression in the primary
+complete-case logistic regression model
+($n=3,698$).}
+\label{tab:associated_factors}
+\centering
+\small
+\begin{tabular}{p{0.42\textwidth}ccc}
+\toprule
+Predictor & Adjusted OR & 95\% CI & $p$-value \\
+\midrule
+Age (per year) & 1.0397 & [1.0290, 1.0504] & $<0.001$ \\
+BMI (per unit) & 1.0413 & [1.0270, 1.0559] & $<0.001$ \\
+
+Self-rated health: 2 vs 1
+& 1.2607 & [1.0046, 1.5820] & 0.0455 \\
+
+Self-rated health: 3 vs 1
+& 1.3713 & [1.0757, 1.7481] & 0.0108 \\
+
+Self-rated health: 4 vs 1
+& 1.8978 & [1.3996, 2.5732] & $<0.001$ \\
+
+Self-rated health: 5 vs 1
+& 3.2616 & [1.8810, 5.6556] & $<0.001$ \\
+
+Current smoking
+& 1.3606 & [1.0871, 1.7030] & 0.0072 \\
+
+Depressive symptoms (per point)
+& 1.0749 & [1.0258, 1.1264] & 0.0025 \\
+
+Psychiatric problems vs hypertension
+& 1.4724 & [1.0883, 1.9921] & 0.0121 \\
+
+Arthritis vs hypertension
+& 0.6934 & [0.5852, 0.8216] & $<0.001$ \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize
+OR: odds ratio; CI: confidence interval.
+Self-rated health category 1 represents excellent
+health and category 5 represents poor health.
+Reported p-values are not adjusted for multiple
+comparisons.
+\end{table}
+
+\subsection{Attrition and Sensitivity Analyses}
+
+Participants with unknown outcomes were older
+on average than participants with known outcomes
+(66.79 versus 63.45 years).
+
+They also had lower mean BMI
+(26.46 versus 27.86) and higher mean ADL
+limitations (0.295 versus 0.116).
+
+The absolute standardized mean differences
+were 0.288 for age, 0.258 for BMI, and
+0.231 for ADL limitations.
+
+The exploratory survey-weighted analysis
+included 3,426 participants with complete
+predictor information and positive survey
+weights.
+
+Comparisons between weighted and unweighted
+models fitted to the same sample showed
+consistent directions of association for age,
+BMI, poor self-rated health, current smoking,
+and depressive symptoms.
+
+The mortality-related composite outcome
+identified 1,686 positive outcomes, 2,476
+negative outcomes, and 491 unknown outcomes.
+
+After excluding seven participants with
+deaths recorded in 2012, the corresponding
+counts were 1,679, 2,476, and 491.
+
+The estimated odds ratios for the principal
+baseline factors remained similar after
+this exclusion.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {02_roc_curve.png}
+    \caption{Receiver operating characteristic
+    curves for the four classifiers evaluated
+    on the held-out test set of 595 participants.}
+    \label{fig:roc_curve}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {04_feature_importance.png}
+    \caption{Ten highest-ranked baseline predictors
+    according to permutation importance for the
+    selected Logistic Regression model, evaluated
+    on the validation set using 20 repetitions.}
+    \label{fig:feature_importance}
+\end{figure}
+
+
+\FloatBarrier
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Principal Findings}
+
+This study investigated four-year multimorbidity
+progression among individuals with a single
+chronic condition at baseline using longitudinal
+RAND HRS data.
+
+The findings demonstrate that baseline demographic,
+health-related, lifestyle, and clinical
+characteristics provide predictive information
+about subsequent disease accumulation.
+
+However, the predictive discrimination achieved
+by the evaluated models remained modest.
+The highest test ROC-AUC was 0.6368, indicating
+that substantial uncertainty remained in
+individual-level predictions.
+
+The results also demonstrate the importance of
+evaluating model performance using multiple
+metrics rather than relying exclusively on
+ROC-AUC or classification accuracy.
+
+\subsection{Predictive Performance and Research Question 1}
+
+The first research question examined the ability
+of Logistic Regression, Random Forest, and
+XGBoost to predict progression to multimorbidity.
+
+Although all three trained classifiers achieved
+higher discrimination than the Dummy Classifier,
+the differences between them were small.
+
+Logistic Regression achieved the highest mean
+cross-validation ROC-AUC and validation ROC-AUC,
+while XGBoost achieved a marginally higher
+test ROC-AUC.
+
+The paired bootstrap comparisons did not provide
+sufficient evidence that either ensemble model
+outperformed Logistic Regression.
+
+Consequently, the first research hypothesis
+was not supported.
+
+This finding suggests that increasing model
+complexity does not necessarily improve
+predictive performance when the available
+predictors provide limited information about
+the outcome.
+
+The similar performance of the models may
+reflect limitations in the information captured
+by baseline variables, the heterogeneity of
+multimorbidity, and the absence of intermediate
+changes in participants' health and behavior.
+
+Nevertheless, the absence of statistically
+detectable differences should not be interpreted
+as proof of equivalence between the models.
+
+\subsection{Comparison with Previous Studies}
+
+The findings are consistent with the broader
+literature indicating that conventional
+statistical models can remain competitive
+with machine learning approaches in health
+prediction tasks.
+
+Li et al. \cite{li2026} reported that Logistic
+Regression achieved competitive performance
+in predicting cardiometabolic multimorbidity
+when compared with XGBoost.
+
+In contrast, Wang \cite{wang2026} reported
+higher discrimination using XGBoost for
+multimorbidity prediction in CHARLS data.
+
+The lower ROC-AUC values observed in the
+present study may reflect differences in
+population characteristics, outcome definitions,
+baseline eligibility criteria, prediction
+horizons, and available predictors.
+
+Similarly, the multilabel disease prediction
+framework investigated by Polessa Paula
+et al. \cite{paula2022} differs from the binary
+progression outcome examined here.
+
+These methodological differences prevent direct
+comparisons of numerical performance across
+studies and emphasize the need for consistent
+evaluation frameworks.
+
+\subsection{Classification Thresholds and Error Analysis}
+
+An important finding was the relatively low
+recall of Logistic Regression at the default
+classification threshold of 0.5.
+
+Although Logistic Regression achieved the
+highest average precision and lowest Brier
+score, it identified only 20.72\% of observed
+progression cases at the default threshold.
+
+This illustrates that competitive discrimination
+does not necessarily translate into effective
+case detection at a particular operating point.
+
+The exploratory threshold analysis increased
+recall to 75.23\% and F1-score to 0.5557.
+However, this improvement was accompanied by
+lower precision, lower specificity, and an
+increase in false positive predictions.
+
+The appropriate classification threshold
+therefore depends on the intended application
+and the relative consequences of false
+negative and false positive predictions.
+
+In a preventive screening context, increased
+sensitivity may be desirable when missing
+potential progression cases has substantial
+consequences. However, unnecessary follow-up
+assessments also consume healthcare resources.
+
+Threshold selection should therefore reflect
+clinical priorities and resource constraints
+rather than exclusively maximizing a single
+statistical metric.
+
+The exploratory error analysis further showed
+that missed progression cases were younger
+and had lower BMI, depressive symptom scores,
+and ADL limitations than detected cases.
+
+These patterns are consistent with the
+prominence of age and BMI in the permutation
+importance analysis.
+
+The findings suggest that individuals with
+less pronounced baseline risk characteristics
+may be more difficult to identify using
+the available predictors.
+
+However, these comparisons were descriptive
+and do not establish the causes of individual
+prediction errors.
+
+\subsection{Associated Baseline Factors and Research Question 2}
+
+The second research question investigated
+baseline factors associated with progression
+to multimorbidity.
+
+The multivariable analysis identified age,
+BMI, self-rated health, current smoking,
+depressive symptoms, and selected baseline
+disease categories as associated factors.
+
+These findings provide partial support for
+the second research hypothesis.
+
+The adjusted odds ratio for age was 1.0397,
+corresponding to approximately 3.97\% higher
+odds of progression for each additional year
+of age, holding other model variables constant.
+
+Similarly, each additional unit of BMI was
+associated with approximately 4.13\% higher
+adjusted odds of progression.
+
+Participants reporting poor self-rated health
+had approximately 3.26 times the adjusted
+odds of progression compared with those
+reporting excellent health.
+
+The observed associations are broadly consistent
+with previous longitudinal research identifying
+age, obesity, and health-related characteristics
+as factors associated with multimorbidity
+development \cite{mounce2018,barnett2012}.
+
+The combined prediction and association analyses
+provide complementary information. Permutation
+importance describes the contribution of
+variables to predictive performance, whereas
+adjusted odds ratios describe conditional
+statistical associations.
+
+Neither approach establishes causal effects.
+
+\subsection{Attrition and Robustness of Findings}
+
+The attrition analysis identified differences
+between participants with known and unknown
+progression outcomes.
+
+Participants with unknown outcomes were older
+and had greater functional limitations,
+suggesting that incomplete follow-up may not
+have occurred randomly.
+
+These differences may introduce selection bias
+and limit the representativeness of the
+primary analytical sample.
+
+The exploratory survey-weighted analysis
+showed that several principal associations
+maintained their direction after weighting.
+
+Nevertheless, some coefficients changed,
+and the analysis did not fully account
+for the complex HRS sampling design.
+
+The mortality-related sensitivity analyses
+also produced broadly consistent estimates
+for the principal associated factors.
+
+Excluding participants with deaths recorded
+during the baseline year had little influence
+on these estimates.
+
+These findings support the robustness of
+several key associations but do not eliminate
+the possibility of residual selection bias.
+
+\subsection{Strengths and Limitations}
+
+A major strength of this study was its
+longitudinal design, which established a clear
+temporal separation between baseline predictors
+and subsequent outcomes.
+
+The prediction framework incorporated
+stratified data splitting, fold-specific
+preprocessing, a simple baseline classifier,
+and separate validation-based model selection.
+
+Bootstrap confidence intervals and paired
+comparisons provided additional information
+about uncertainty in predictive performance.
+
+The integration of statistical association
+analysis, predictive feature importance,
+threshold evaluation, and sensitivity analyses
+also supported a more comprehensive
+interpretation of the results.
+
+Several limitations should be acknowledged.
+
+First, chronic conditions were based on
+self-reported physician diagnoses and may
+be affected by reporting errors or differences
+in healthcare access.
+
+Second, the analysis considered only eight
+chronic conditions. Alternative disease
+definitions may produce different estimates
+of multimorbidity progression.
+
+Third, 14.81\% of baseline participants had
+unknown outcomes. Differences between included
+and excluded participants indicate potential
+attrition-related selection bias.
+
+Fourth, the prediction models used only
+baseline information. Changes in clinical
+status, medication, lifestyle, and other
+health-related factors during follow-up
+were not incorporated.
+
+Fifth, the models demonstrated modest
+discrimination and did not achieve the
+proposed ROC-AUC target of 0.75.
+
+Sixth, the primary association analysis used
+complete cases and nominal p-values without
+adjustment for multiple comparisons.
+The findings should therefore be interpreted
+with appropriate caution.
+
+Seventh, the exploratory weighted analysis
+did not incorporate the full survey design,
+and the mortality analysis used a composite
+outcome rather than a formal competing-risks
+framework.
+
+Finally, external validation was not performed.
+The threshold analysis was conducted after
+inspection of the primary test results,
+although the threshold itself was selected
+using validation data.
+
+Further independent evaluation is required
+before the proposed models can be considered
+for clinical implementation.
+
+\subsection{Practical Implications}
+
+The findings indicate that routinely available
+baseline characteristics may contribute to
+identifying individuals at increased risk of
+multimorbidity progression.
+
+However, the observed predictive performance
+is insufficient to support standalone
+clinical decision-making.
+
+Future predictive systems may benefit from
+integrating additional clinical measurements,
+longitudinal changes in health status, and
+information about healthcare utilization.
+
+Model selection and threshold decisions should
+also consider interpretability, probabilistic
+accuracy, clinical consequences, and the
+resources required for follow-up assessments.
+
+
+
+\section{Conclusion}\label{sec:conclusion}
+
+This study investigated four-year progression
+from a single chronic condition to multimorbidity
+using longitudinal data from the RAND Health
+and Retirement Study.
+
+Among 3,964 participants with known outcomes,
+37.39\% progressed to multimorbidity during
+the four-year observation period.
+
+Logistic Regression, Random Forest, and
+XGBoost achieved test ROC-AUC values of
+0.6367, 0.6330, and 0.6368, respectively.
+
+Paired bootstrap comparisons did not provide
+sufficient evidence that the ensemble models
+outperformed Logistic Regression.
+
+Despite its relatively low recall at the
+default threshold, Logistic Regression
+demonstrated competitive discrimination
+and probabilistic accuracy.
+
+Exploratory threshold optimization increased
+recall from 20.72\% to 75.23\%, although this
+improvement was accompanied by reduced
+precision and specificity.
+
+Age, BMI, self-rated health, smoking,
+depressive symptoms, and baseline disease
+type were identified as important associated
+or predictive characteristics.
+
+Attrition and sensitivity analyses provided
+additional evidence regarding the robustness
+and limitations of the observed associations.
+
+Overall, the findings highlight the value of
+combining statistical association analysis
+with machine learning evaluation when
+investigating multimorbidity progression.
+
+Nevertheless, the modest predictive performance
+indicates that baseline information alone
+may be insufficient for reliable individual-level
+risk prediction.
+
+Future research should incorporate additional
+clinical and longitudinal predictors, evaluate
+mortality using formal competing-risks methods,
+and conduct external validation with independent
+populations.
+
+The proposed framework provides a reproducible
+foundation for further research on early
+identification of multimorbidity progression
+rather than a clinically validated prediction tool.
+ 
+
+\backmatter
+
+
+\section*{Acknowledgements}
+
+The author would like to thank Dr. Hamza Zidoum
+for his academic guidance and support throughout
+the COMP6601 research project.
+
+\section*{Declarations}
+
+\subsection*{Ethics approval and consent to participate}
+
+This study involved secondary analysis of
+de-identified public-use data from the Health
+and Retirement Study (HRS). No new participant
+recruitment or direct interaction with participants
+was undertaken.
+
+% Confirm institutional ethics requirements
+% before final submission.
+
+\subsection*{Consent for publication}
+
+Not applicable. No identifiable individual
+participant information is reported.
+
+\subsection*{Availability of data and materials}
+
+The data used in this study were obtained from
+the RAND HRS Longitudinal File 2022 (V1).
+
+The dataset is available through the Health
+and Retirement Study data portal:
+
+\url{https://hrsdata.isr.umich.edu}
+
+Access is subject to registration and applicable
+data usage conditions. Participant-level data
+are not redistributed with this manuscript.
+
+\subsection*{Code availability}
+
+The source code, Jupyter Notebooks, software
+requirements, and reproducibility instructions
+will be provided through the project GitHub
+repository.
+
+% Add the GitHub URL and release tag here.
+
+\subsection*{Competing interests}
+
+% Confirm before submission.
+The author declares no competing interests.
+
+\subsection*{Funding}
+
+% Confirm before submission.
+This research received no specific external funding.
+
+\subsection*{Author contributions}
+
+KAH contributed to the conceptualization,
+methodology, data preparation, software
+implementation, formal analysis, visualization,
+and manuscript preparation.
+
+\subsection*{Declaration of generative AI use}
+
+OpenAI ChatGPT was used to assist with code
+development, debugging, manuscript drafting,
+language refinement, and LaTeX formatting.
+
+The author is responsible for reviewing and
+verifying the analyses, interpretations, and
+final manuscript content.
+
+
+\bibliography{sn-bibliography}% common bib file
+%% if required, the content of .bbl file can be included here once bbl is generated
+%%\input sn-article.bbl
+
+\end{document}
