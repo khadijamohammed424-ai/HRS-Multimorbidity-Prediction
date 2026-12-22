@@ -1,7 +1,7 @@
-pandas
-numpy
-matplotlib
-scikit-learn
-statsmodels
-xgboost
-jupyter
+pandas == 3.0.3
+numpy == 2.4.6
+matplotlib == 3.11.0
+scikit-learn == 1.9.0
+statsmodels == 3.4.1
+xgboost == 1.18.0
+jupyter == 0.14.6
