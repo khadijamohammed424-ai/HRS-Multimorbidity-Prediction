@@ -1,0 +1,7 @@
+Quality_Check,Count
+Age below 50,191
+BMI below 15,12
+BMI above 50,11
+Income above 1 million,10
+Insurance plans above 5,2
+Duplicate participant IDs,0
